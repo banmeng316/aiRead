@@ -1,0 +1,39 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+plugins {
+alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+}
+
+// 参考旧项目的全局配置，放在根目录，便于子模块共用和命令行覆盖
+ext {
+//	supportLibVersion = '27.1.1'  // variable that can be referenced to keep support libs consistent
+    commonLibVersion = '2.12.4'
+    versionBuildTool = '27.0.3'
+    versionCompiler = 27
+    versionTarget = 27
+    versionNameString = '1.0.0'
+    javaSourceCompatibility = JavaVersion.VERSION_1_8
+    javaTargetCompatibility = JavaVersion.VERSION_1_8
+
+    def LICENSE_CONFIG =
+            "123123"
+
+    // app启动模式{0: license模式; 1: QRCode模式}
+    LAUNCH_MODE = 1
+    // LICENSE
+    LICENSE = "123123"
+//    if (LAUNCH_MODE == 1) {
+//        LICENSE = ""
+//    }
+    // 构建apk别名
+    ALIAS_NAME = "12312"
+    // udid类型
+    UDID_TYPE = "12312"
+    // app名称
+    APP_LABEL ="12312"
+
+    println "license=" + LICENSE
+    println "launchMode=" + LAUNCH_MODE
+    println "UDID_TYPE=" + UDID_TYPE
+    println "APP_LABEL=" + APP_LABEL
+}

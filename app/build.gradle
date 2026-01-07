@@ -1,0 +1,56 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.ai.aireading'
+    compileSdk 36
+
+    buildFeatures {
+        // 需要启用 BuildConfig 以支持 defaultConfig 中的自定义字段
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId "com.ai.aireading"
+        minSdk 29
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // 给 BuildConfig 增加 UDID_TYPE 字段，供 UdidType.valueOf(BuildConfig.UDID_TYPE) 使用
+        buildConfigField "String", "UDID_TYPE", "\"${UDID_TYPE}\""
+        // 保持与参考工程一致，显式声明扫码模式（可用 -PLAUNCH_MODE=0 覆盖）
+        buildConfigField "int", "LAUNCH_MODE", "${LAUNCH_MODE}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    
+    // 二维码扫描依赖
+    implementation 'com.google.zxing:core:3.3.3'
+    implementation "com.google.android.exoplayer:exoplayer-core:2.13.3"
+    // AiRead 模块依赖
+    implementation project(':AiRead')
+}

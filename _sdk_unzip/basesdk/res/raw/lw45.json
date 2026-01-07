@@ -1,0 +1,23 @@
+{
+
+"comment": "imaging from LW52_GC2375_HHTI6S in edge, buf matching model from LW45_GC1034 in cloud !",
+
+"comment0": "edge hardware info for LW52_GC2375_HHTI6S",
+"do_dc": 1, 
+"do_warp": 0, 
+"do_gray": 1, 
+"do_x2y": 0, 
+"pts": {"height": 480, "width": 640},
+"src": {"height": 480, "width": 640},
+"dc": {"height": 480, "width": 640},
+"warp": {"height": 778, "width": 1223},
+"off": {"x": 0, "y": 96},
+"final": {"height": 280, "width": 640},
+"dc_coeff": [0.99620, 0.24677, -0.69309, 0.90125, -0.27325],
+"warp_H": [6.63876857e-01, -1.14256584e+00, 4.21918484e+02, -1.17022650e-02, 4.95681384e-01, 7.64987218e+00, 9.61644296e-05, -1.87043498e-03, 1],
+
+"comment1": "cloud model hardware info for LW45_GC1034",
+"model_off": {"x": 0, "y": 0},
+"model_warp_H": [8.67886244e-01, -9.17971655e-01, 3.29704734e+02, -7.86245110e-03, 8.05280649e-01, 5.39317038e+00, 6.47627243e-06, -1.52980207e-03, 1]
+
+}

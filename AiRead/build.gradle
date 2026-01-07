@@ -1,0 +1,54 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'com.ai.airead'
+    compileSdk 36
+
+    buildFeatures {
+        // 需要启用 BuildConfig 以支持 defaultConfig 中的自定义字段
+        buildConfig true
+    }
+
+    defaultConfig {
+        minSdk 22
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+
+        // 给 AiRead 库自己的 BuildConfig 增加 UDID_TYPE 字段，供 AuthCodeHandler 使用
+        buildConfigField "String", "UDID_TYPE", "\"VISIONTALK_ID\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation files('libs/basesdk_release_v2.15.8_202512301622.aar')
+    implementation files('libs/vtbrsdk_release_v2.15.8_202512301622.aar')
+    implementation files('libs/vtloginsdk_release_v2.15.8_202512301707.aar')
+    implementation libs.appcompat
+    implementation libs.material
+    // 新增--start
+    implementation 'androidx.annotation:annotation:1.0.0'
+    // 新增--end
+    implementation 'com.android.support:support-annotations:28.0.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.5.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.5.0'
+    implementation 'com.squareup.retrofit2:adapter-rxjava2:2.5.0'
+    implementation 'io.reactivex.rxjava2:rxjava:2.2.8'
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}
